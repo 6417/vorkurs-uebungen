@@ -9,6 +9,7 @@ import frc.robot.commands.AngleSetterCommand;
 import frc.robot.commands.FeederCommand;
 import frc.robot.commands.MoveAngleCommand;
 import frc.robot.commands.ShootCommand;
+import frc.robot.commands.SpeedCommand;
 
 public class Controls implements Sendable{
     public CommandXboxController operatorJoystick = new CommandXboxController(
@@ -46,6 +47,9 @@ public class Controls implements Sendable{
             new MoveAngleCommand(1)
             );
 
+        rtButtonOperator.whileTrue(
+            new SpeedCommand(2222)
+        );
     }
 
     public void initSendable(SendableBuilder builder) {

@@ -28,6 +28,7 @@ public final class Constants {
     public static final class ShooterMotor {
       public static final int id = 22;
       public static final double speed = 0.5;
+      public static final double ShootspeedRPM = 2630;
     }
 
     public static final class AngleMotor {

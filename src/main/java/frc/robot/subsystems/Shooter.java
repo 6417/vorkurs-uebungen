@@ -51,7 +51,6 @@ public class Shooter extends SubsystemBase{
         return angleMotor.getForwardLimitSwitch().isPressed();
     }
 
-
     public void stopAngle() {
         angleMotor.stopMotor();
     }
@@ -70,6 +69,10 @@ public class Shooter extends SubsystemBase{
     
     public void stopFeeder() {
         feederMotor.stopMotor();
+    }
+
+    public double getShootSpeed() {
+        return shooterMotor.getEncoder().getVelocity();
     }
 
     @Override
