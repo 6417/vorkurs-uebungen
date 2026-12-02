@@ -22,4 +22,22 @@ public class Controls {
         driveController.rightBumper().whileTrue(new FeederIntakeCommand());
     }
 
+    public double[] getJoystickAxesFromDriveJoystick() {
+        double[] joystickAxes = {
+                        driveController.getLeftX(),
+                        driveController.getLeftY(),
+                        driveController.getRightX(),
+                        driveController.getRightY()
+        };
+        for (int i = 0; i < joystickAxes.length; i++) {
+                if (Math.abs(joystickAxes[i]) < 0.02) {
+                        joystickAxes[i] = 0.0;
+                }
+                joystickAxes[i] *= 1.0;
+        }
+
+        joystickAxes[2] *= 1.0;
+        return joystickAxes;
+}
+
 }

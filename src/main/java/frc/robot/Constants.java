@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import frc.fridowpi.motors.utils.FeedForwardValues;
 import frc.fridowpi.motors.utils.PidValues;
 
@@ -54,4 +55,17 @@ public final class Constants {
     public static final int ratchetMotorId = 30;
 
   }
+
+  public static final class SwerveSubsystem {
+        public static final double maxSpeed = 4.9; 
+        public static final double moduleXoffset = 0.262;
+        public static final double moduleYoffset = 0.262;
+        public static final double maxTurnSpeed = 10;// Math.hypot(moduleXoffset, moduleYoffset) * maxSpeed /
+                                                     // (Math.PI *
+                                                     // 2); // rps
+        public static final boolean oldTurnSystem = true;
+        public static final SimpleMotorFeedforward feedforward = new SimpleMotorFeedforward(0.15, 2.2, 0);
+
+    }
+
 }

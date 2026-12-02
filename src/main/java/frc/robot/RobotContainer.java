@@ -6,6 +6,7 @@ package frc.robot;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
+import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.subsystems.ShooterSubsystem;
 
 /**
@@ -18,6 +19,7 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   public static final ShooterSubsystem shooterSubsystem = new ShooterSubsystem();
   public static final Controls control = new Controls();
+  public static final SwerveSubsystem drive = new SwerveSubsystem();
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
