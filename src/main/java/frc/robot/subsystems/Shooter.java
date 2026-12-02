@@ -29,7 +29,8 @@ public class Shooter extends SubsystemBase{
         SparkMaxConfig angleConfig = new SparkMaxConfig();
         angleConfig.apply(SparkMaxConfig.Presets.REV_NEO);
         angleMotor.configure(angleConfig, ResetMode.kNoResetSafeParameters, PersistMode.kPersistParameters);
-    
+        motorConfig.closedLoop.p(Constants)
+
         feederMotor = new SparkMax(Constants.Shooter.FeederMotor.id, MotorType.kBrushless);
 
         SparkMaxConfig feederConfig = new SparkMaxConfig();

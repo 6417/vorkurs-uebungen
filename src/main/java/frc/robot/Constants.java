@@ -29,11 +29,18 @@ public final class Constants {
       public static final int id = 22;
       public static final double speed = 0.5;
       public static final double ShootspeedRPM = 2630;
+      public static final double kP = 0.0007;
+      public static final double kV = 0.00206;
+      public static final double kS = 0.35;
     }
 
     public static final class AngleMotor {
       public static final int id = 32;
       public static final double speed = 0.8;
+      public static final double kP = 0.1;
+      public static final double kS = 0.19;
+      public static final double maxPos = 425;
+      public static final double minPos = -175;
     }
 
     public static final class FeederMotor {
