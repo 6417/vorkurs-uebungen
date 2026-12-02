@@ -64,7 +64,7 @@ public class SwerveSubsystem extends SubsystemBase {
                 Rotation2d.fromDegrees(0))
                 : new Pose2d(new Translation2d(Meter.of(16),
                         Meter.of(4)),
-                        Rotation2d.fromDegrees(180));
+                        Rotation2d.fromDegrees(0));
 
         SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
         try {
