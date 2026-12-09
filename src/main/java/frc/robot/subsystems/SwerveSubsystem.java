@@ -92,6 +92,14 @@ public class SwerveSubsystem extends SubsystemBase {
         SmartDashboard.putData("Field", field);
 
         setupPathPlanner();
+
+        setDefaultCommand( // testtest ganze setDefaultCommand Funktion eingebaut
+            driveCommand(
+                () -> -RobotContainer.control.getJoystickAxesFromDriveJoystick()[1],
+                () -> -RobotContainer.control.getJoystickAxesFromDriveJoystick()[0],
+                () -> -RobotContainer.control.getJoystickAxesFromDriveJoystick()[2])
+            .onlyIf(() -> !driveIsAutomated)
+            );
     }
 
     @Override
@@ -103,9 +111,9 @@ public class SwerveSubsystem extends SubsystemBase {
         field.setRobotPose(drive.getPose());
         Logger.recordOutput("Swerve/driveIsAutomated", driveIsAutomated);
         Logger.recordOutput("Swerve/intakeMode", intakeMode);
-        driveWithJoysticks(); // So you can drive with the joysticks in the diffrent modes of the robot. If
+        //driveWithJoysticks(); // So you can drive with the joysticks in the diffrent modes of the robot. If
                               // you remove this, you wont be able to control the robot with the joysticks
-                              // anymore.
+                              // anymore. //testtest
     }
 
     private void updateOdometry() {
@@ -144,10 +152,12 @@ public class SwerveSubsystem extends SubsystemBase {
                     new PPHolonomicDriveController(
                             // PPHolonomicController is the built in path following controller for holonomic
                             // drive trains
-                            new PIDConstants(5.0, 0.0, 0.0),
-                            // Translation PID constants
-                            new PIDConstants(5.0, 0.0, 0.0)
-                    // Rotation PID constants
+
+                            // Translation PID constants (Ausrichtung zum Nullpunkt)
+                            new PIDConstants(5.0, 0.0, 0.01),
+
+                            // Rotation PID constants
+                            new PIDConstants(0.01, 0.0, 4) // p vorher 5, d 0.01
                     ),
                     config,
                     // The robot configuration
@@ -182,19 +192,19 @@ public class SwerveSubsystem extends SubsystemBase {
         return new PathPlannerAuto(pathName);
     }
 
-    public void driveWithJoysticks() {
-        double[] joystickAxes = RobotContainer.control.getJoystickAxesFromDriveJoystick();
-        if (!driveIsAutomated) {
-            int i = 1;
+    //public void driveWithJoysticks() {
+        //double[] joystickAxes = RobotContainer.control.getJoystickAxesFromDriveJoystick();
+        //if (!driveIsAutomated) {
+            //int i = 1;
 
-            driveCommand(
-                    () -> i * -joystickAxes[1],
-                    () -> i * -joystickAxes[0],
-                    () -> i * -joystickAxes[2],
-                    () -> i * -joystickAxes[3]).schedule();
+            //driveCommand(
+                    // // //() -> i * -joystickAxes[1],
+                    // // //() -> i * -joystickAxes[0],
+                    // // //() -> i * -joystickAxes[2],
+                    // // //() -> i * -joystickAxes[3]).schedule();
             
-        }
-    }
+    //     }
+    // } testtest driveWithJoysticks auskommentiert
 
     /**
      * Command to drive the robot using translative values and heading as angular

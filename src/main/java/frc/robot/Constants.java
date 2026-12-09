@@ -57,14 +57,14 @@ public final class Constants {
   }
 
   public static final class SwerveSubsystem {
-        public static final double maxSpeed = 4.9; 
+        public static final double maxSpeed = 1; //vorher 4.9
         public static final double moduleXoffset = 0.262;
         public static final double moduleYoffset = 0.262;
-        public static final double maxTurnSpeed = 10;// Math.hypot(moduleXoffset, moduleYoffset) * maxSpeed /
+        public static final double maxTurnSpeed = 1;// Math.hypot(moduleXoffset, moduleYoffset) * maxSpeed / vorher 10
                                                      // (Math.PI *
                                                      // 2); // rps
         public static final boolean oldTurnSystem = true;
-        public static final SimpleMotorFeedforward feedforward = new SimpleMotorFeedforward(0.15, 2.2, 0);
+        public static final SimpleMotorFeedforward feedforward = new SimpleMotorFeedforward(0.001, 2.2, 0); //ks vorher 0.15
 
     }
 

@@ -30,7 +30,7 @@ public class Controls {
                         driveController.getRightY()
         };
         for (int i = 0; i < joystickAxes.length; i++) {
-                if (Math.abs(joystickAxes[i]) < 0.02) {
+                if (Math.abs(joystickAxes[i]) < 0.1) { //vorher 0.02
                         joystickAxes[i] = 0.0;
                 }
                 joystickAxes[i] *= 1.0;
