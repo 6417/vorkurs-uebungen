@@ -1,6 +1,7 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.commands.Drive1m;
 import frc.robot.commands.FeederCommand;
 import frc.robot.commands.FeederIntakeCommand;
 import frc.robot.commands.ShootCommand;
@@ -20,6 +21,8 @@ public class Controls {
         driveController.rightTrigger().whileTrue(new FeederCommand());
         driveController.leftBumper().whileTrue(new IntakeCommand());
         driveController.rightBumper().whileTrue(new FeederIntakeCommand());
+
+        driveController.y().whileTrue(new Drive1m());
     }
 
     public double[] getJoystickAxesFromDriveJoystick() {
